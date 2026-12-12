@@ -26,7 +26,7 @@ Repo is private, but **GitHub still blocks pushes** that contain a Google servic
 2. If push is rejected (GH013), open the link GitHub prints → **Allow secret** (private repo only).
 3. Run `git push origin main` again.
 
-`.firebase-service-account.json` stays **gitignored**; VPS can rely on `FIREBASE_SERVICE_ACCOUNT_JSON` inside `.env` from `git pull`.
+`.firebase-service-account.json` and `.env` are in the repo; after `git pull` either works for Firebase on VPS.
 
 ## App test (Flutter)
 
