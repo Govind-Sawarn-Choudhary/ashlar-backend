@@ -55,6 +55,17 @@ Update `flutter/env.production.json`:
 
 Rebuild APK after deploy.
 
+### Firebase Phone OTP + FCM
+
+1. Put service account at `backend/.firebase-service-account.json` **or** run `bash scripts/vps-set-firebase-env.sh`.
+2. Pull latest backend (includes `firebasePhoneAuth.service.js`).
+3. `pm2 restart ashlar-api`
+4. `curl http://<SERVER_IP>:8080/health` → `firebasePhoneLogin: true`
+
+Flutter: `USE_FIREBASE_PHONE_AUTH=true` in `env.production.json` (see `flutter/tool/sync_firebase_env.dart`).
+
+Full checklist: repo root `TESTING.md`.
+
 ## 7. Data
 
 SQLite DB and `uploads/` live in `backend/`. Back up before redeploy:

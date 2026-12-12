@@ -26,7 +26,7 @@ Only this number can receive OTP for now. Swap `otp.service.js` with MSG91/Twili
 
 ### Auth
 - `POST /api/auth/send-otp` — `{ phone, role: "lawyer" | "user" }`
-- `POST /api/auth/verify-otp` — `{ phone, otp, role }` → JWT + `nextRoute`
+- `POST /api/auth/verify-otp` — `{ phone, role, otp }` **or** `{ phone, role, idToken }` (Firebase Phone Auth) → JWT + `nextRoute`
 
 ### Lawyer (Bearer token)
 - `GET /api/lawyer/me`

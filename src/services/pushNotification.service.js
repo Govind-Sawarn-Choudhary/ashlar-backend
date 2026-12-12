@@ -83,4 +83,5 @@ async function sendPushToUser(userId, role, { title, body, data = {} }) {
 module.exports = {
   isPushEnabled,
   sendPushToUser,
+  tryInitFirebase,
 };

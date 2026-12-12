@@ -1,4 +1,34 @@
+const fs = require('fs');
+const path = require('path');
+
 require('dotenv').config();
+
+function resolveFirebaseServiceAccountJson() {
+  const fromEnv = process.env.FIREBASE_SERVICE_ACCOUNT_JSON;
+  if (fromEnv && String(fromEnv).trim().length > 0) {
+    return String(fromEnv).trim();
+  }
+
+  const candidates = [
+    process.env.FIREBASE_SERVICE_ACCOUNT_PATH,
+    path.join(__dirname, '..', '.firebase-service-account.json'),
+  ].filter(Boolean);
+
+  for (const filePath of candidates) {
+    try {
+      if (fs.existsSync(filePath)) {
+        const raw = fs.readFileSync(filePath, 'utf8').trim();
+        if (raw.length > 0) {
+          return raw;
+        }
+      }
+    } catch (_) {
+      // try next path
+    }
+  }
+
+  return '';
+}
 
 const config = {
   port: Number(process.env.PORT) || 3000,
@@ -25,7 +55,7 @@ const config = {
   webrtcTurnUsername: process.env.WEBRTC_TURN_USERNAME || '',
   webrtcTurnCredential: process.env.WEBRTC_TURN_CREDENTIAL || '',
   /** Firebase Admin service account JSON string for FCM (push when app killed) */
-  firebaseServiceAccountJson: process.env.FIREBASE_SERVICE_ACCOUNT_JSON || '',
+  firebaseServiceAccountJson: resolveFirebaseServiceAccountJson(),
 };
 
 module.exports = config;
