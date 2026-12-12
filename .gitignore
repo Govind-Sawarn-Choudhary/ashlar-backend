@@ -1,5 +1,5 @@
 node_modules/
-.env
+# .env tracked for private-repo VPS deploy (contains secrets — keep repo private)
 .firebase-service-account.json
 data/
 uploads/*
