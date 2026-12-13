@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node src/index.js",
     "dev": "node --watch src/index.js",
-    "firebase:sync-android": "node scripts/firebase_sync_android_phone.mjs"
+    "firebase:sync-android": "node scripts/firebase_sync_android_phone.mjs",
+    "firebase:cli-phone": "node scripts/firebase_cli_enable_phone.mjs"
   },
   "keywords": [],
   "author": "",
