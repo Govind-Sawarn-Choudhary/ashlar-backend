@@ -7,10 +7,9 @@ cd "$ROOT"
 echo "Pulling latest from origin/main..."
 git pull origin main
 
-if [[ -f .firebase-service-account.json ]]; then
-  python3 scripts/write-firebase-env-line.py 2>/dev/null || bash scripts/vps-set-firebase-env.sh || true
-else
-  echo "Note: no .firebase-service-account.json — using existing .env / auto-load if configured."
+if [[ -f .firebase-service-account.json ]] && [[ -f scripts/write-firebase-env-line.py ]]; then
+  python3 scripts/write-firebase-env-line.py 2>/dev/null || true
 fi
+# Prefer FIREBASE_SERVICE_ACCOUNT_JSON in .env (see VPS_MANUAL_SETUP.md).
 
 bash scripts/deploy-auth-firebase-patch.sh

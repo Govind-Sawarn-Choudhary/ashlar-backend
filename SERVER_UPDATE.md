@@ -1,14 +1,13 @@
 # Server update (copy-paste)
 
-SSH into VPS, then:
+Secrets live only in **VPS `.env`** (see `VPS_MANUAL_SETUP.md`). Not in git.
 
 ```bash
 cd /path/to/ashlar-backend
 git pull origin main
 bash scripts/vps-git-pull-deploy.sh
+pm2 restart ashlar-api
 ```
-
-`.env` (with Firebase) is in this **private** repo — after `git pull`, run deploy script; no manual Firebase copy needed if `.env` is up to date.
 
 Check:
 
@@ -16,20 +15,10 @@ Check:
 curl -s http://160.191.14.97:8080/health
 ```
 
-Expect: `"firebasePhoneLogin":true` and `"pushEnabled":true`.
-
-## Pushing `.env` from your Mac
-
-Repo is private, but **GitHub still blocks pushes** that contain a Google service-account key in `.env`. After changing `.env`:
-
-1. Commit and `git push` as usual.
-2. If push is rejected (GH013), open the link GitHub prints → **Allow secret** (private repo only).
-3. Run `git push origin main` again.
-
-`.firebase-service-account.json` and `.env` are in the repo; after `git pull` either works for Firebase on VPS.
+Expect: `"firebasePhoneLogin":true` and `"pushEnabled":true` (both mean Firebase Admin **initialized**, not only JSON present).
 
 ## App test (Flutter)
 
-Repo: `ashlar-flutter` — `git pull`, build with `env.production.json` or install latest APK.
+Repo: `ashlar-flutter` — build with `env.production.json` for real Firebase SMS.
 
-Firebase Console: Phone auth ON + Android SHA-1 (see `flutter/TESTING.md`).
+One-time: `flutter/VPS_MANUAL_SETUP.md` is in backend; Firebase Console steps in `flutter/FIREBASE_SETUP.md`.

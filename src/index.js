@@ -20,8 +20,7 @@ app.get('/health', (_req, res) => {
     status: 'ok',
     service: 'ashlar-lawyer-hub-backend',
     pushEnabled: pushNotificationService.isPushEnabled(),
-    firebasePhoneLogin:
-      Boolean(config.firebaseServiceAccountJson && config.firebaseServiceAccountJson.length > 0),
+    firebasePhoneLogin: pushNotificationService.isPushEnabled(),
   });
 });
 
