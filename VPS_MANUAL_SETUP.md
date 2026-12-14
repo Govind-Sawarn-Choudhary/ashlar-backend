@@ -53,7 +53,39 @@ Expect:
 - `pushEnabled: true`
 - `firebasePhoneLogin: true`
 
-If `false`, Firebase JSON is missing/invalid — fix `.env` or JSON file and restart.
+Both must be `true` after the latest backend (Admin SDK must **initialize**, not only JSON present).  
+If either is `false`, Firebase JSON is missing/invalid — fix `.env` or `.firebase-service-account.json` and restart.
+
+## 4b. Firebase login ↔ backend user (how it connects)
+
+Same Firebase project **`ashlarlawyer`** on app + VPS service account.
+
+| Step | Where |
+|------|--------|
+| 1. SMS / OTP | Firebase Phone Auth (app) |
+| 2. User enters code → Firebase `idToken` | App |
+| 3. `POST /api/auth/verify-otp` with `{ phone, role, idToken }` | App → VPS |
+| 4. `admin.auth().verifyIdToken(idToken)` + phone match | Backend |
+| 5. If no row: `INSERT INTO users (phone, role)` → **new registration** | SQLite on VPS |
+| 6. Response: `token` (JWT), `isNewUser`, `nextRoute` | App stores session |
+
+Legacy test path (no Firebase): `{ phone, role, otp }` with `OTP_MODE=staging` and `123456`.  
+App also treats `STAGING_TEST_PHONE` (`8521429014`) as legacy when built with `env.production.json`.
+
+Registration is **backend `users` table**, not a separate Firebase→DB sync job. First successful verify creates the user.
+
+## 4c. Quick VPS auth test (after deploy)
+
+```bash
+# Should NOT 503:
+curl -s -o /dev/null -w "%{http_code}\n" -X POST http://127.0.0.1:8080/api/auth/verify-otp \
+  -H 'Content-Type: application/json' \
+  -d '{"phone":"9999999999","role":"user","idToken":"invalid"}'
+# Expect: 401 (Firebase rejects token) — proves route + Firebase Admin are wired.
+# 503 = FIREBASE_SERVICE_ACCOUNT_JSON not working on VPS.
+```
+
+Full test: physical phone, `flutter run --dart-define-from-file=env.production.json`, new number → SMS → login → `isNewUser: true` once, then `create_account` or `home`.
 
 ## 5. App (real SMS)
 
